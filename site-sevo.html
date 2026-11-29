@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civil Engineering BOQ & Site Diagnostics System — Site Savior</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1e3a5f;
+      --primary-light: #2b5284;
+      --accent: #0ea5e9;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 20px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .lang-btn, .ghost-btn {
+      background: #ffffff;
+      color: var(--primary);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    .lang-btn:hover, .ghost-btn:hover {
+      background: #e0f2fe;
+      transform: translateY(-1px);
+    }
+
+    .ghost-btn.danger-outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: none;
+    }
+
+    .ghost-btn.danger-outline:hover {
+      background: rgba(220, 38, 38, 0.85);
+      border-color: transparent;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 25px auto;
+      padding: 0 18px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      transition: 0.2s;
+      flex: 1 1 240px;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .section {
+      display: none;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    h3.sub-heading {
+      margin: 18px 0 10px;
+      color: var(--primary-light);
+      font-size: 1.05rem;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .controls-bar label {
+      font-weight: bold;
+    }
+
+    select, input[type="number"], input[type="text"], input[type="date"], textarea {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      width: 100%;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: 2px solid rgba(14, 165, 233, 0.35);
+      border-color: var(--accent);
+    }
+
+    .add-item-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    td input.table-num {
+      width: 92px;
+      text-align: center;
+      padding: 6px 8px;
+    }
+
+    td input.table-note {
+      min-width: 140px;
+      text-align: start;
+      padding: 6px 8px;
+    }
+
+    .del-btn {
+      background: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .del-btn:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-box .title {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-box .val {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .stat-box.danger .val {
+      color: var(--danger);
+    }
+
+    .stat-box.warning .val {
+      color: var(--warning);
+    }
+
+    .stat-box.success .val {
+      color: var(--success);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .action-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .action-btn.secondary {
+      background: var(--accent);
+    }
+
+    .action-btn.secondary:hover {
+      background: #0284c7;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .result-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 10px;
+      border-right: 6px solid var(--primary);
+      background: #f8fafc;
+      display: none;
+    }
+
+    html[dir="ltr"] .result-box {
+      border-right: none;
+      border-left: 6px solid var(--primary);
+    }
+
+    .result-box.danger {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .result-box.warning {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: #78350f;
+    }
+
+    .result-box.success {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .badge.danger { background: var(--danger); color: #fff; }
+    .badge.warning { background: var(--warning); color: #fff; }
+    .badge.success { background: var(--success); color: #fff; }
+    .badge.info { background: var(--accent); color: #fff; }
+
+    .stress-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .stress-tag {
+      background: rgba(30, 58, 95, 0.08);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.84rem;
+    }
+
+    .standards-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .std-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .std-card strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .toast-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1 id="app-title">نظام حساب الكميات والفحص الهندسي للمواد — Site Savior</h1>
+    <p id="app-subtitle">تقييم الكلفة بالدولار العالمي ($) • معايرة الخلطات والماء الذكية • التنبؤ الزمني وظروف الموقع والمعايير العالمية</p>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="lang-btn" onclick="toggleLanguage()" id="lang-toggle">Switch to English</button>
+    <button type="button" class="ghost-btn danger-outline" onclick="resetAllData()" id="btn-reset-all">إعادة ضبط الكل</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="status-toast" class="toast-banner"></div>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn active" onclick="switchTab('tab1', this)" id="btn-tab1">1. الكميات وصدمة السوق والملاحظات ($)</button>
+    <button type="button" class="tab-btn" onclick="switchTab('tab2', this)" id="btn-tab2">2. حاسبة الماء الذكية وظروف الموقع</button>
+    <button type="button" class="tab-btn" onclick="switchTab('tab3', this)" id="btn-tab3">3. المعايير العالمية، الصلاحية، والإجهادات</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div id="tab1" class="section active">
+    <h2 id="t1-heading">جدول الكميات الشامل، حرية المدخلات، الملاحظات، ومحاكاة صدمة السوق ($)</h2>
+
+    <div class="controls-bar">
+      <div class="control-group">
+        <label for="shock-select" id="lbl-shock">حالة السوق العالمي:</label>
+        <select id="shock-select" style="width:auto;" onchange="calculateBOQ()">
+          <option value="0" id="opt-shock-0">الوضع المستقر (0% زيادة)</option>
+          <option value="0.20" id="opt-shock-1">صدمة شحن وتضخم (+20% — تأثير مضاعف على المستورد)</option>
+          <option value="0.40" id="opt-shock-2">أزمة إمداد حادة (+40% — قفزة أسعار عالمية)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <button type="button" class="ghost-btn" onclick="restoreDefaultBOQ()" id="btn-restore-boq">استعادة البنود الافتراضية</button>
+        <button type="button" class="ghost-btn" onclick="clearBOQTable()" id="btn-clear-boq">تفريغ الجدول</button>
+      </div>
+    </div>
+
+    <div class="add-item-panel">
+      <h3 class="sub-heading" id="lbl-add-panel">إضافة بند جديد بحرية كاملة (مادة محددة أو مخصصة + أي وحدة قياس + ملاحظات)</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="new-mat-preset" id="lbl-mat-preset">اختيار مادة هندسية:</label>
+          <select id="new-mat-preset" onchange="onPresetMaterialChange()">
+            <option value="cement">إسمنت بورتلاندي مقاوم / Cement</option>
+            <option value="steel">حديد تسليح مشرشر / Deformed Rebar</option>
+            <option value="gravel">ركام خشن (حصى مدرج) / Gravel</option>
+            <option value="sand">ركام ناعم (رمل مغسول) / Washed Sand</option>
+            <option value="brick">طابوق طيني مثقب / Clay Bricks</option>
+            <option value="block">بلوك خرساني / ثرمستون / AAC Block</option>
+            <option value="gypsum">جص وبورك للإنهاء / Gypsum Plaster</option>
+            <option value="waterproof">عوازل مائية (بيتومين/لباد) / Waterproofing</option>
+            <option value="admixture">ملدنات ومضافات خرسانية / Admixtures</option>
+            <option value="pipes">أنابيب تأسيس PVC / HDPE / Piping</option>
+            <option value="custom">مادة أخرى غير محددة (إدخال حر) / Custom Material</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="new-mat-custom" id="lbl-mat-custom">اسم المادة (أو مادة مخصصة غير محددة):</label>
+          <input type="text" id="new-mat-custom" placeholder="اكتب اسم أي مادة هندسية..." />
+        </div>
+
+        <div class="form-group">
+          <label for="new-mat-unit" id="lbl-mat-unit">وحدة القياس:</label>
+          <select id="new-mat-unit" onchange="onUnitChange()">
+            <option value="طن">طن (Ton)</option>
+            <option value="كغم">كيلوغرام (kg)</option>
+            <option value="غرام">غرام (g)</option>
+            <option value="م³">متر مكعب (م³ / m³)</option>
+            <option value="م²">متر مربع (م² / m²)</option>
+            <option value="متر طولي">متر طولي (m)</option>
+            <option value="لتر">لتر (Liter)</option>
+            <option value="كيس">كيس (Bag)</option>
+            <option value="ألف طابوقة">ألف طابوقة (1000 pcs)</option>
+            <option value="custom_unit">وحدة مخصصة / Custom Unit</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="custom-unit-wrap" style="display:none;">
+          <label for="new-mat-unit-custom" id="lbl-unit-custom">اسم الوحدة المخصصة:</label>
+          <input type="text" id="new-mat-unit-custom" placeholder="مثال: برميل، رول، لوح..." />
+        </div>
+
+        <div class="form-group">
+          <label for="new-mat-qty" id="lbl-new-qty">الكمية:</label>
+          <input type="number" id="new-mat-qty" min="0" step="any" value="10" oninput="previewNewItemTotal()" />
+        </div>
+
+        <div class="form-group">
+          <label for="new-mat-price" id="lbl-new-price">السعر الأساسي للوحدة ($):</label>
+          <input type="number" id="new-mat-price" min="0" step="any" value="50" oninput="previewNewItemTotal()" />
+        </div>
+
+        <div class="form-group">
+          <label for="new-mat-imported" id="lbl-new-imported">تصنيف التوريد:</label>
+          <select id="new-mat-imported" onchange="previewNewItemTotal()">
+            <option value="false">محلي / متوفر بالموقع (Local)</option>
+            <option value="true">مستورد / حساس لشحن السوق (Imported)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="new-mat-notes" id="lbl-new-notes">ملاحظات البند / الموقع:</label>
+          <input type="text" id="new-mat-notes" placeholder="ملاحظة فنية أو موقعية للبند..." />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="action-btn" onclick="addBOQItem()" id="btn-add-item">+ إضافة البند إلى جدول الكميات</button>
+        <span id="new-item-preview" style="font-weight:bold; color:var(--primary);">الإجمالي التقديري للبند: $500.00</span>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th id="th-mat">المادة الهندسية</th>
+            <th id="th-unit">الوحدة</th>
+            <th id="th-qty">الكمية</th>
+            <th id="th-price">السعر الأساسي ($)</th>
+            <th id="th-shock-price">السعر بعد الصدمة ($)</th>
+            <th id="th-total">المجموع ($)</th>
+            <th id="th-notes">الملاحظات</th>
+            <th id="th-action">إجراء</th>
+          </tr>
+        </thead>
+        <tbody id="boq-body"></tbody>
+      </table>
+    </div>
+
+    <div class="summary-grid">
+      <div class="stat-box">
+        <div class="title" id="lbl-base-total">الكلفة الأساسية للمشروع</div>
+        <div class="val" id="val-base-total">$0.00</div>
+      </div>
+      <div class="stat-box danger">
+        <div class="title" id="lbl-shock-total">الكلفة بعد صدمة السوق</div>
+        <div class="val" id="val-shock-total">$0.00</div>
+      </div>
+      <div class="stat-box warning">
+        <div class="title" id="lbl-diff-total">الفرق / الخسارة الإضافية</div>
+        <div class="val" id="val-diff-total">+$0.00</div>
+      </div>
+      <div class="stat-box">
+        <div class="title" id="lbl-top-mat">أكثر مادة ضغطت على الميزانية</div>
+        <div class="val" id="val-top-mat" style="font-size:1.1rem;">-</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div id="tab2" class="section">
+    <h2 id="t2-heading">حاسبة الماء الذكية وربط ظروف الموقع ودرجة الحرارة</h2>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label id="lbl-mix-type">نوع المادة الرابطة / الخلطة:</label>
+        <select id="mix-type" onchange="onMixTypeChange()">
+          <option value="gypsum" id="opt-gypsum">جص / بورك (Gypsum Plaster — W/P 0.55–0.65)</option>
+          <option value="cement" id="opt-cement">إسمنت بورتلاندي / خرسانة (W/C 0.42–0.55)</option>
+          <option value="mortar" id="opt-mortar">مونة سمنتية (Cement Mortar 1:3 — W/C 0.48–0.60)</option>
+          <option value="custom_mix" id="opt-custom-mix">خلطة مخصصة (Custom Binder Ratio)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label id="lbl-mix-weight">وزن المادة الرابطة المطلوب خلطها:</label>
+        <input type="number" id="mix-weight" value="400" min="0.1" step="any" oninput="calculateMix()" />
+      </div>
+
+      <div class="form-group">
+        <label id="lbl-mix-unit">وحدة الوزن:</label>
+        <select id="mix-unit" onchange="calculateMix()">
+          <option value="g" id="opt-g">غرام (g) -> ماء (mL)</option>
+          <option value="kg" id="opt-kg">كيلوغرام (kg) -> ماء (Liter)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label id="lbl-actual-water">كمية الماء المضافة فعلياً (اختياري للفحص - mL أو L):</label>
+        <input type="number" id="actual-water" placeholder="اتركه فارغاً للحساب القياسي" min="0" step="any" oninput="calculateMix()" />
+      </div>
+    </div>
+
+    <div id="custom-ratio-row" class="form-grid" style="display:none;">
+      <div class="form-group">
+        <label id="lbl-min-ratio">الحد الأدنى لنسبة الماء/الرابط (Min Ratio):</label>
+        <input type="number" id="custom-min-ratio" value="0.40" min="0.1" max="1.5" step="0.01" oninput="calculateMix()" />
+      </div>
+      <div class="form-group">
+        <label id="lbl-ideal-ratio">النسبة المثالية (Ideal Ratio):</label>
+        <input type="number" id="custom-ideal-ratio" value="0.50" min="0.1" max="1.5" step="0.01" oninput="calculateMix()" />
+      </div>
+      <div class="form-group">
+        <label id="lbl-max-ratio">الحد الأقصى المسموح (Max Ratio):</label>
+        <input type="number" id="custom-max-ratio" value="0.58" min="0.1" max="1.5" step="0.01" oninput="calculateMix()" />
+      </div>
+    </div>
+
+    <h3 class="sub-heading" id="lbl-site-cond-heading">ظروف الموقع ودرجة الحرارة (Site Temperature & Weather Conditions)</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="site-temp" id="lbl-site-temp">درجة حرارة الموقع (°C):</label>
+        <input type="number" id="site-temp" value="28" step="0.5" oninput="calculateMix()" />
+      </div>
+
+      <div class="form-group">
+        <label for="site-weather" id="lbl-site-weather">حالة الطقس وظروف الموقع:</label>
+        <select id="site-weather" onchange="calculateMix()">
+          <option value="moderate">معتدل ومظلل (Moderate & Shaded)</option>
+          <option value="hot_sunny">حار ومشمس جداً (Hot & Sunny)</option>
+          <option value="hot_windy">حار وجاف مع رياح / تبخر سريع (Hot, Dry & Windy)</option>
+          <option value="humid_rain">رطوبة عالية أو أمطار (High Humidity / Rainy)</option>
+          <option value="cold">برودة منخفضة (Cold Weather &lt; 10°C)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="site-local-notes" id="lbl-site-notes">ملاحظات الموقع المحلية (Local Site Notes):</label>
+        <input type="text" id="site-local-notes" placeholder="مثال: توفر صهريج ماء، حالة الأرضية، ملاحظات الطاقم..." oninput="saveState()" />
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="action-btn" onclick="calculateMix()" id="btn-calc-mix">احسب كمية الماء وافحص الخلطة والموقع</button>
+      <button type="button" class="action-btn secondary" onclick="clearActualWater()" id="btn-clear-water">مسح خانة الماء الفعلي</button>
+    </div>
+
+    <div id="mix-result" class="result-box"></div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div id="tab3" class="section">
+    <h2 id="t3-heading">المعايير العالمية، التنبؤ الزمني (تاريخ الشراء)، والفحص الشامل للإجهادات</h2>
+
+    <div class="standards-strip">
+      <div class="std-card">
+        <strong>ACI 318 / ACI 211 (الخرسانة)</strong>
+        <span id="std-aci">ضبط نسبة الماء/الإسمنت (w/c)، مقاومة الانضغاط، وتسليح القص والشد والمعالجة.</span>
+      </div>
+      <div class="std-card">
+        <strong>ASTM C150 / C157 (الإسمنت والانكماش)</strong>
+        <span id="std-astm">مراقبة صلاحية الإسمنت، التكتل الرطوبي، وتقليل تشققات الانكماش والجفاف.</span>
+      </div>
+      <div class="std-card">
+        <strong>BS EN / إجهادات العناصر الإنشائية</strong>
+        <span id="std-bs">تشخيص إجهادات الانضغاط (Compression)، الشد (Tension)، القص (Shear)، والتشققات (Cracks).</span>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label id="lbl-check-mat">اختر المادة أو العنصر الإنشائي:</label>
+        <select id="check-mat" onchange="updateCheckOptions()">
+          <option value="cement" id="chk-cement">الإسمنت (Cement)</option>
+          <option value="steel" id="chk-steel">حديد التسليح (Reinforcing Steel)</option>
+          <option value="gypsum" id="chk-gypsum">الجص والبورك (Gypsum)</option>
+          <option value="concrete_wc" id="chk-wc">خلطة خرسانية (نسبة الماء W/C)</option>
+          <option value="shear_beam" id="chk-shear">عتبة خرسانية / تسليح القص والشد (Beam Shear & Tension)</option>
+          <option value="admixture" id="chk-adm">المضافات الكيميائية والعوازل (Admixtures & Waterproofing)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="purchase-date" id="lbl-purchase-date">تاريخ الشراء (لحساب العمر التشغيلي والصلاحية):</label>
+        <input type="date" id="purchase-date" onchange="runEngineeringCheck()" />
+      </div>
+
+      <div class="form-group">
+        <label for="shelf-life-days" id="lbl-shelf-days">العمر الافتراضي المقدر (أيام):</label>
+        <input type="number" id="shelf-life-days" value="90" min="1" step="1" onchange="runEngineeringCheck()" />
+      </div>
+
+      <div class="form-group">
+        <label id="lbl-cond-1">الحالة الفيزيائية / مدة الخزن:</label>
+        <select id="check-cond-1" onchange="runEngineeringCheck()"></select>
+      </div>
+
+      <div class="form-group">
+        <label id="lbl-cond-2">ظروف الموقع / الرطوبة / الأحمال:</label>
+        <select id="check-cond-2" onchange="runEngineeringCheck()"></select>
+      </div>
+
+      <div class="form-group">
+        <label for="diag-local-note" id="lbl-diag-note">ملاحظات الفحص الموقعي:</label>
+        <input type="text" id="diag-local-note" placeholder="أدخل ملاحظات الفحص أو البدائل المقترحة..." oninput="saveState()" />
+      </div>
+    </div>
+
+    <button type="button" class="action-btn" onclick="runEngineeringCheck()" id="btn-run-check">إصدار القرار الهندسي والتنبؤ الزمني الشامل</button>
+
+    <div id="check-result" class="result-box"></div>
+  </div>
+</div>
+
+<footer id="footer-text">
+  نظام حساب الكميات والفحص الهندسي للمواد (Site Savior) — حفظ تلقائي محلي • معادلات خلط قياسية • تشخيص الإجهادات والصلاحية
+</footer>
+
+<script>
+  const STORAGE_KEY = 'site_savior_boq_diagnostics_v2';
+  let currentLang = 'ar';
+
+  const defaultMaterials = [
+    { id: 'cement', ar: 'إسمنت بورتلاندي مقاوم', en: 'Sulfate-Resistant Cement', unit: 'طن', qty: 15, price: 95, imported: false, notes: 'تخزين جاف على طبليات خشبية' },
+    { id: 'steel', ar: 'حديد تسليح مشرشر', en: 'Deformed Steel Rebar', unit: 'طن', qty: 10, price: 680, imported: true, notes: 'فحص الشد والقص ومطابقة القطر' },
+    { id: 'gravel', ar: 'ركام خشن (حصى مدرج)', en: 'Coarse Aggregate (Gravel)', unit: 'م³', qty: 60, price: 18, imported: false, notes: 'خلو من الشوائب الطينية' },
+    { id: 'sand', ar: 'ركام ناعم (رمل مغسول)', en: 'Fine Aggregate (Washed Sand)', unit: 'م³', qty: 35, price: 14, imported: false, notes: 'نسبة ناعم منخفضة' },
+    { id: 'brick', ar: 'طابوق طيني مثقب', en: 'Perforated Clay Bricks', unit: 'ألف طابوقة', qty: 12, price: 110, imported: false, notes: 'ترطيب قبل البناء' },
+    { id: 'block', ar: 'بلوك خرساني / ثرمستون', en: 'Concrete / AAC Blocks', unit: 'م³', qty: 25, price: 55, imported: false, notes: 'فحص الأبعاد والشقوق' },
+    { id: 'gypsum', ar: 'جص وبورك للإنهاء', en: 'Gypsum & Finishing Plaster', unit: 'طن', qty: 4, price: 65, imported: false, notes: 'حماية من الرطوبة المباشرة' },
+    { id: 'waterproof', ar: 'عوازل مائية (بيتومين/لباد)', en: 'Waterproofing Membranes', unit: 'م²', qty: 120, price: 8, imported: true, notes: 'فحص التداخل واللحام الحراري' },
+    { id: 'admixture', ar: 'ملدنات ومضافات خرسانية', en: 'Superplasticizers & Admixtures', unit: 'لتر', qty: 150, price: 3.5, imported: true, notes: 'حفظ بعيداً عن الشمس المباشرة' },
+    { id: 'pipes', ar: 'أنابيب تأسيس PVC / HDPE', en: 'PVC / HDPE Piping', unit: 'متر طولي', qty: 200, price: 4.5, imported: true, notes: 'فحص ضغط التشغيل' }
+  ];
+
+  let materialsData = JSON.parse(JSON.stringify(defaultMaterials));
+
+  const presetNames = {
+    cement: { ar: 'إسمنت بورتلاندي مقاوم', en: 'Sulfate-Resistant Cement', unit: 'طن', imported: false },
+    steel: { ar: 'حديد تسليح مشرشر', en: 'Deformed Steel Rebar', unit: 'طن', imported: true },
+    gravel: { ar: 'ركام خشن (حصى مدرج)', en: 'Coarse Aggregate (Gravel)', unit: 'م³', imported: false },
+    sand: { ar: 'ركام ناعم (رمل مغسول)', en: 'Fine Aggregate (Washed Sand)', unit: 'م³', imported: false },
+    brick: { ar: 'طابوق طيني مثقب', en: 'Perforated Clay Bricks', unit: 'ألف طابوقة', imported: false },
+    block: { ar: 'بلوك خرساني / ثرمستون', en: 'Concrete / AAC Blocks', unit: 'م³', imported: false },
+    gypsum: { ar: 'جص وبورك للإنهاء', en: 'Gypsum & Finishing Plaster', unit: 'طن', imported: false },
+    waterproof: { ar: 'عوازل مائية (بيتومين/لباد)', en: 'Waterproofing Membranes', unit: 'م²', imported: true },
+    admixture: { ar: 'ملدنات ومضافات خرسانية', en: 'Superplasticizers & Admixtures', unit: 'لتر', imported: true },
+    pipes: { ar: 'أنابيب تأسيس PVC / HDPE', en: 'PVC / HDPE Piping', unit: 'متر طولي', imported: true },
+    custom: { ar: '', en: '', unit: 'طن', imported: false }
+  };
+
+  const i18n = {
+    ar: {
+      title: 'نظام حساب الكميات والفحص الهندسي للمواد — Site Savior',
+      subtitle: 'تقييم الكلفة بالدولار العالمي ($) • معايرة الخلطات والماء الذكية • التنبؤ الزمني وظروف الموقع والمعايير العالمية',
+      langBtn: 'Switch to English',
+      resetAll: 'إعادة ضبط الكل',
+      tab1: '1. الكميات وصدمة السوق والملاحظات ($)',
+      tab2: '2. حاسبة الماء الذكية وظروف الموقع',
+      tab3: '3. المعايير العالمية، الصلاحية، والإجهادات',
+      t1Heading: 'جدول الكميات الشامل، حرية المدخلات، الملاحظات، ومحاكاة صدمة السوق ($)',
+      lblShock: 'حالة السوق العالمي:',
+      optShock0: 'الوضع المستقر (0% زيادة)',
+      optShock1: 'صدمة شحن وتضخم (+20% — تأثير مضاعف على المستورد)',
+      optShock2: 'أزمة إمداد حادة (+40% — قفزة أسعار عالمية)',
+      restoreBoq: 'استعادة البنود الافتراضية',
+      clearBoq: 'تفريغ الجدول',
+      addPanel: 'إضافة بند جديد بحرية كاملة (مادة محددة أو مخصصة + أي وحدة قياس + ملاحظات)',
+      matPreset: 'اختيار مادة هندسية:',
+      matCustom: 'اسم المادة (أو مادة مخصصة غير محددة):',
+      matUnit: 'وحدة القياس:',
+      unitCustom: 'اسم الوحدة المخصصة:',
+      newQty: 'الكمية:',
+      newPrice: 'السعر الأساسي للوحدة ($):',
+      newImported: 'تصنيف التوريد:',
+      newNotes: 'ملاحظات البند / الموقع:',
+      btnAddItem: '+ إضافة البند إلى جدول الكميات',
+      thMat: 'المادة الهندسية',
+      thUnit: 'الوحدة',
+      thQty: 'الكمية',
+      thPrice: 'السعر الأساسي ($)',
+      thShockPrice: 'السعر بعد الصدمة ($)',
+      thTotal: 'المجموع ($)',
+      thNotes: 'الملاحظات',
+      thAction: 'إجراء',
+      lblBaseTotal: 'الكلفة الأساسية للمشروع',
+      lblShockTotal: 'الكلفة بعد صدمة السوق',
+      lblDiffTotal: 'الفرق / الخسارة الإضافية',
+      lblTopMat: 'أكثر مادة ضغطت على الميزانية',
+      t2Heading: 'حاسبة الماء الذكية وربط ظروف الموقع ودرجة الحرارة',
+      lblMixType: 'نوع المادة الرابطة / الخلطة:',
+      lblMixWeight: 'وزن المادة الرابطة المطلوب خلطها:',
+      lblMixUnit: 'وحدة الوزن:',
+      lblActualWater: 'كمية الماء المضافة فعلياً (اختياري للفحص - mL أو L):',
+      placeholderWater: 'اتركه فارغاً للحساب القياسي',
+      btnCalcMix: 'احسب كمية الماء وافحص الخلطة والموقع',
+      btnClearWater: 'مسح خانة الماء الفعلي',
+      lblSiteCondHeading: 'ظروف الموقع ودرجة الحرارة (Site Temperature & Weather Conditions)',
+      lblSiteTemp: 'درجة حرارة الموقع (°C):',
+      lblSiteWeather: 'حالة الطقس وظروف الموقع:',
+      lblSiteNotes: 'ملاحظات الموقع المحلية (Local Site Notes):',
+      t3Heading: 'المعايير العالمية، التنبؤ الزمني (تاريخ الشراء)، والفحص الشامل للإجهادات',
+      lblCheckMat: 'اختر المادة أو العنصر الإنشائي:',
+      lblPurchaseDate: 'تاريخ الشراء (لحساب العمر التشغيلي والصلاحية):',
+      lblShelfDays: 'العمر الافتراضي المقدر (أيام):',
+      lblCond1: 'الحالة الفيزيائية / مدة الخزن:',
+      lblCond2: 'ظروف الموقع / الرطوبة / الأحمال:',
+      lblDiagNote: 'ملاحظات الفحص الموقعي:',
+      btnRunCheck: 'إصدار القرار الهندسي والتنبؤ الزمني الشامل',
+      footer: 'نظام حساب الكميات والفحص الهندسي للمواد (Site Savior) — حفظ تلقائي محلي • معادلات خلط قياسية • تشخيص الإجهادات والصلاحية'
+    },
+    en: {
+      title: 'Civil Engineering BOQ & Site Diagnostics System — Site Savior',
+      subtitle: 'Global USD ($) Costing • Smart Water Calibration • Shelf-Life Prediction, Site Weather & Global Codes',
+      langBtn: 'التحويل إلى العربية',
+      resetAll: 'Reset All',
+      tab1: '1. BOQ, Open Inputs, Notes & Market Shock ($)',
+      tab2: '2. Smart Water Calculator & Site Conditions',
+      tab3: '3. Global Codes, Shelf-Life & Stress Diagnostics',
+      t1Heading: 'Comprehensive BOQ, Open Material Freedom, Notes & Market Shock Simulator ($)',
+      lblShock: 'Global Market Scenario:',
+      optShock0: 'Baseline Market (0% Increase)',
+      optShock1: 'Shipping & Inflation Shock (+20% — Higher impact on imports)',
+      optShock2: 'Severe Supply Crisis (+40% — Global Price Surge)',
+      restoreBoq: 'Restore Default Items',
+      clearBoq: 'Clear Table',
+      addPanel: 'Add Item with Full Input Freedom (Preset or Custom Material + Any Unit + Notes)',
+      matPreset: 'Select Engineering Material:',
+      matCustom: 'Material Name (or Custom Unlisted Material):',
+      matUnit: 'Measurement Unit:',
+      unitCustom: 'Custom Unit Name:',
+      newQty: 'Quantity:',
+      newPrice: 'Base Unit Price ($):',
+      newImported: 'Supply Classification:',
+      newNotes: 'Item / Site Notes:',
+      btnAddItem: '+ Add Item to BOQ Table',
+      thMat: 'Engineering Material',
+      thUnit: 'Unit',
+      thQty: 'Quantity',
+      thPrice: 'Base Price ($)',
+      thShockPrice: 'Shock Price ($)',
+      thTotal: 'Total ($)',
+      thNotes: 'Notes',
+      thAction: 'Action',
+      lblBaseTotal: 'Baseline Project Cost',
+      lblShockTotal: 'Post-Shock Project Cost',
+      lblDiffTotal: 'Additional Cost / Variance',
+      lblTopMat: 'Highest Budget Impact Material',
+      t2Heading: 'Smart Mix Water Calculator, Site Temperature & Weather Integration',
+      lblMixType: 'Binder / Mix Type:',
+      lblMixWeight: 'Binder Weight to Mix:',
+      lblMixUnit: 'Weight Unit:',
+      lblActualWater: 'Actual Water Added (Optional Check - mL or L):',
+      placeholderWater: 'Leave blank for standard calculation',
+      btnCalcMix: 'Calculate Water & Diagnose Mix & Site',
+      btnClearWater: 'Clear Actual Water',
+      lblSiteCondHeading: 'Site Temperature & Weather Conditions',
+      lblSiteTemp: 'Site Temperature (°C):',
+      lblSiteWeather: 'Site Weather & Exposure:',
+      lblSiteNotes: 'Local Site Notes:',
+      t3Heading: 'Global Standards, Temporal Shelf-Life (Purchase Date) & Stress Diagnostics',
+      lblCheckMat: 'Select Material or Structural Element:',
+      lblPurchaseDate: 'Purchase Date (for Elapsed Age & Shelf-Life):',
+      lblShelfDays: 'Estimated Shelf-Life (Days):',
+      lblCond1: 'Physical Condition / Storage State:',
+      lblCond2: 'Site Exposure / Moisture / Loads:',
+      lblDiagNote: 'Inspection & Site Notes:',
+      btnRunCheck: 'Generate Engineering & Shelf-Life Decision',
+      footer: 'Civil Engineering BOQ & Site Diagnostics (Site Savior) — Auto-Saved Locally • Mix Equations • Stress & Shelf-Life Checks'
+    }
+  };
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('status-toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = 'block';
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+      el.style.display = 'none';
+    }, 3000);
+  }
+
+  function saveState() {
+    try {
+      const state = {
+        lang: currentLang,
+        shock: document.getElementById('shock-select').value,
+        materials: materialsData,
+        mixType: document.getElementById('mix-type').value,
+        mixWeight: document.getElementById('mix-weight').value,
+        mixUnit: document.getElementById('mix-unit').value,
+        actualWater: document.getElementById('actual-water').value,
+        customMinRatio: document.getElementById('custom-min-ratio').value,
+        customIdealRatio: document.getElementById('custom-ideal-ratio').value,
+        customMaxRatio: document.getElementById('custom-max-ratio').value,
+        siteTemp: document.getElementById('site-temp').value,
+        siteWeather: document.getElementById('site-weather').value,
+        siteLocalNotes: document.getElementById('site-local-notes').value,
+        checkMat: document.getElementById('check-mat').value,
+        purchaseDate: document.getElementById('purchase-date').value,
+        shelfLifeDays: document.getElementById('shelf-life-days').value,
+        cond1: document.getElementById('check-cond-1').value,
+        cond2: document.getElementById('check-cond-2').value,
+        diagLocalNote: document.getElementById('diag-local-note').value
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const s = JSON.parse(raw);
+      if (s.lang) currentLang = s.lang;
+      if (Array.isArray(s.materials)) materialsData = s.materials;
+      if (s.shock !== undefined) document.getElementById('shock-select').value = s.shock;
+      if (s.mixType) document.getElementById('mix-type').value = s.mixType;
+      if (s.mixWeight !== undefined) document.getElementById('mix-weight').value = s.mixWeight;
+      if (s.mixUnit) document.getElementById('mix-unit').value = s.mixUnit;
+      if (s.actualWater !== undefined) document.getElementById('actual-water').value = s.actualWater;
+      if (s.customMinRatio !== undefined) document.getElementById('custom-min-ratio').value = s.customMinRatio;
+      if (s.customIdealRatio !== undefined) document.getElementById('custom-ideal-ratio').value = s.customIdealRatio;
+      if (s.customMaxRatio !== undefined) document.getElementById('custom-max-ratio').value = s.customMaxRatio;
+      if (s.siteTemp !== undefined) document.getElementById('site-temp').value = s.siteTemp;
+      if (s.siteWeather) document.getElementById('site-weather').value = s.siteWeather;
+      if (s.siteLocalNotes !== undefined) document.getElementById('site-local-notes').value = s.siteLocalNotes;
+      if (s.checkMat) document.getElementById('check-mat').value = s.checkMat;
+      if (s.purchaseDate) document.getElementById('purchase-date').value = s.purchaseDate;
+      if (s.shelfLifeDays !== undefined) document.getElementById('shelf-life-days').value = s.shelfLifeDays;
+      if (s.diagLocalNote !== undefined) document.getElementById('diag-local-note').value = s.diagLocalNote;
+      return s;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setDefaultPurchaseDateIfEmpty() {
+    const inp = document.getElementById('purchase-date');
+    if (inp && !inp.value) {
+      const d = new Date();
+      d.setDate(d.getDate() - 20);
+      inp.value = d.toISOString().split('T')[0];
+    }
+  }
+
+  function resetAllData() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    materialsData = JSON.parse(JSON.stringify(defaultMaterials));
+    document.getElementById('shock-select').value = '0';
+    document.getElementById('mix-type').value = 'gypsum';
+    document.getElementById('mix-weight').value = '400';
+    document.getElementById('mix-unit').value = 'g';
+    document.getElementById('actual-water').value = '';
+    document.getElementById('site-temp').value = '28';
+    document.getElementById('site-weather').value = 'moderate';
+    document.getElementById('site-local-notes').value = '';
+    document.getElementById('diag-local-note').value = '';
+    document.getElementById('shelf-life-days').value = '90';
+    const d = new Date();
+    d.setDate(d.getDate() - 15);
+    document.getElementById('purchase-date').value = d.toISOString().split('T')[0];
+    onMixTypeChange();
+    updateCheckOptions();
+    renderBOQTable();
+    calculateBOQ();
+    calculateMix();
+    runEngineeringCheck();
+    showToast(currentLang === 'ar' ? 'تمت إعادة ضبط جميع البيانات والحقول.' : 'All inputs and tables have been reset.');
+  }
+
+  function toggleLanguage() {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    applyTranslations();
+    onPresetMaterialChange();
+    renderBOQTable();
+    calculateBOQ();
+    updateCheckOptions();
+    calculateMix();
+    runEngineeringCheck();
+    saveState();
+  }
+
+  function applyTranslations() {
+    const t = i18n[currentLang];
+    document.getElementById('app-title').textContent = t.title;
+    document.getElementById('app-subtitle').textContent = t.subtitle;
+    document.getElementById('lang-toggle').textContent = t.langBtn;
+    document.getElementById('btn-reset-all').textContent = t.resetAll;
+    document.getElementById('btn-tab1').textContent = t.tab1;
+    document.getElementById('btn-tab2').textContent = t.tab2;
+    document.getElementById('btn-tab3').textContent = t.tab3;
+    document.getElementById('t1-heading').textContent = t.t1Heading;
+    document.getElementById('lbl-shock').textContent = t.lblShock;
+    document.getElementById('opt-shock-0').textContent = t.optShock0;
+    document.getElementById('opt-shock-1').textContent = t.optShock1;
+    document.getElementById('opt-shock-2').textContent = t.optShock2;
+    document.getElementById('btn-restore-boq').textContent = t.restoreBoq;
+    document.getElementById('btn-clear-boq').textContent = t.clearBoq;
+    document.getElementById('lbl-add-panel').textContent = t.addPanel;
+    document.getElementById('lbl-mat-preset').textContent = t.matPreset;
+    document.getElementById('lbl-mat-custom').textContent = t.matCustom;
+    document.getElementById('lbl-mat-unit').textContent = t.matUnit;
+    document.getElementById('lbl-unit-custom').textContent = t.unitCustom;
+    document.getElementById('lbl-new-qty').textContent = t.newQty;
+    document.getElementById('lbl-new-price').textContent = t.newPrice;
+    document.getElementById('lbl-new-imported').textContent = t.newImported;
+    document.getElementById('lbl-new-notes').textContent = t.newNotes;
+    document.getElementById('btn-add-item').textContent = t.btnAddItem;
+    document.getElementById('th-mat').textContent = t.thMat;
+    document.getElementById('th-unit').textContent = t.thUnit;
+    document.getElementById('th-qty').textContent = t.thQty;
+    document.getElementById('th-price').textContent = t.thPrice;
+    document.getElementById('th-shock-price').textContent = t.thShockPrice;
+    document.getElementById('th-total').textContent = t.thTotal;
+    document.getElementById('th-notes').textContent = t.thNotes;
+    document.getElementById('th-action').textContent = t.thAction;
+    document.getElementById('lbl-base-total').textContent = t.lblBaseTotal;
+    document.getElementById('lbl-shock-total').textContent = t.lblShockTotal;
+    document.getElementById('lbl-diff-total').textContent = t.lblDiffTotal;
+    document.getElementById('lbl-top-mat').textContent = t.lblTopMat;
+    document.getElementById('t2-heading').textContent = t.t2Heading;
+    document.getElementById('lbl-mix-type').textContent = t.lblMixType;
+    document.getElementById('lbl-mix-weight').textContent = t.lblMixWeight;
+    document.getElementById('lbl-mix-unit').textContent = t.lblMixUnit;
+    document.getElementById('lbl-actual-water').textContent = t.lblActualWater;
+    document.getElementById('actual-water').placeholder = t.placeholderWater;
+    document.getElementById('btn-calc-mix').textContent = t.btnCalcMix;
+    document.getElementById('btn-clear-water').textContent = t.btnClearWater;
+    document.getElementById('lbl-site-cond-heading').textContent = t.lblSiteCondHeading;
+    document.getElementById('lbl-site-temp').textContent = t.lblSiteTemp;
+    document.getElementById('lbl-site-weather').textContent = t.lblSiteWeather;
+    document.getElementById('lbl-site-notes').textContent = t.lblSiteNotes;
+    document.getElementById('t3-heading').textContent = t.t3Heading;
+    document.getElementById('lbl-check-mat').textContent = t.lblCheckMat;
+    document.getElementById('lbl-purchase-date').textContent = t.lblPurchaseDate;
+    document.getElementById('lbl-shelf-days').textContent = t.lblShelfDays;
+    document.getElementById('lbl-cond-1').textContent = t.lblCond1;
+    document.getElementById('lbl-cond-2').textContent = t.lblCond2;
+    document.getElementById('lbl-diag-note').textContent = t.lblDiagNote;
+    document.getElementById('btn-run-check').textContent = t.btnRunCheck;
+    document.getElementById('footer-text').textContent = t.footer;
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const targetSec = document.getElementById(tabId);
+    if (targetSec) targetSec.classList.add('active');
+    if (btn) btn.classList.add('active');
+    if (tabId === 'tab1') calculateBOQ();
+    if (tabId === 'tab2') calculateMix();
+    if (tabId === 'tab3') runEngineeringCheck();
+  }
+
+  function onPresetMaterialChange() {
+    const presetKey = document.getElementById('new-mat-preset').value;
+    const preset = presetNames[presetKey];
+    const customNameInput = document.getElementById('new-mat-custom');
+    const unitSelect = document.getElementById('new-mat-unit');
+    const importedSelect = document.getElementById('new-mat-imported');
+
+    if (preset) {
+      customNameInput.value = currentLang === 'ar' ? preset.ar : preset.en;
+      if (preset.unit) {
+        unitSelect.value = preset.unit;
+        onUnitChange();
+      }
+      importedSelect.value = preset.imported ? 'true' : 'false';
+    }
+    previewNewItemTotal();
+  }
+
+  function onUnitChange() {
+    const unitVal = document.getElementById('new-mat-unit').value;
+    document.getElementById('custom-unit-wrap').style.display = unitVal === 'custom_unit' ? 'flex' : 'none';
+  }
+
+  function getActiveShockMultiplier(imported) {
+    const shockRate = parseFloat(document.getElementById('shock-select').value) || 0;
+    const factor = imported ? shockRate * 1.35 : shockRate * 0.75;
+    return 1 + factor;
+  }
+
+  function previewNewItemTotal() {
+    const qty = parseFloat(document.getElementById('new-mat-qty').value) || 0;
+    const price = parseFloat(document.getElementById('new-mat-price').value) || 0;
+    const imported = document.getElementById('new-mat-imported').value === 'true';
+    const shockedUnit = price * getActiveShockMultiplier(imported);
+    const total = qty * shockedUnit;
+    const label = currentLang === 'ar' ? 'الإجمالي التقديري للبند: ' : 'Estimated Item Total: ';
+    document.getElementById('new-item-preview').textContent = `${label}$${total.toFixed(2)}`;
+  }
+
+  function addBOQItem() {
+    const presetKey = document.getElementById('new-mat-preset').value;
+    const customName = document.getElementById('new-mat-custom').value.trim();
+    const fallbackName = currentLang === 'ar' ? 'مادة هندسية مخصصة' : 'Custom Engineering Material';
+    const finalName = customName || fallbackName;
+
+    const unitSel = document.getElementById('new-mat-unit').value;
+    const customUnit = document.getElementById('new-mat-unit-custom').value.trim();
+    const finalUnit = unitSel === 'custom_unit'
+      ? (customUnit || (currentLang === 'ar' ? 'وحدة' : 'Unit'))
+      : unitSel;
+
+    const qty = Math.max(0, parseFloat(document.getElementById('new-mat-qty').value) || 0);
+    const price = Math.max(0, parseFloat(document.getElementById('new-mat-price').value) || 0);
+    const imported = document.getElementById('new-mat-imported').value === 'true';
+    const notes = document.getElementById('new-mat-notes').value.trim() || (currentLang === 'ar' ? '—' : '-');
+
+    materialsData.unshift({
+      id: `${presetKey}_${Date.now()}`,
+      ar: finalName,
+      en: finalName,
+      unit: finalUnit,
+      qty,
+      price,
+      imported,
+      notes
+    });
+
+    document.getElementById('new-mat-notes').value = '';
+    renderBOQTable();
+    calculateBOQ();
+    saveState();
+    showToast(currentLang === 'ar' ? `تمت إضافة "${finalName}" إلى جدول الكميات.` : `Added "${finalName}" to BOQ table.`);
+  }
+
+  function deleteBOQItem(index) {
+    materialsData.splice(index, 1);
+    renderBOQTable();
+    calculateBOQ();
+    saveState();
+  }
+
+  function clearBOQTable() {
+    materialsData = [];
+    renderBOQTable();
+    calculateBOQ();
+    saveState();
+  }
+
+  function restoreDefaultBOQ() {
+    materialsData = JSON.parse(JSON.stringify(defaultMaterials));
+    renderBOQTable();
+    calculateBOQ();
+    saveState();
+    showToast(currentLang === 'ar' ? 'تمت استعادة جدول المواد الهندسية الافتراضي.' : 'Default engineering BOQ restored.');
+  }
+
+  function renderBOQTable() {
+    const tbody = document.getElementById('boq-body');
+    tbody.innerHTML = '';
+
+    if (materialsData.length === 0) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td colspan="8" style="padding:20px; color:var(--muted);">${currentLang === 'ar' ? 'لا توجد بنود في الجدول حالياً — أضف مادة جديدة من الأعلى.' : 'No items in table — add a material above.'}</td>`;
+      tbody.appendChild(tr);
+      return;
+    }
+
+    materialsData.forEach((item, index) => {
+      const displayName = currentLang === 'ar' ? (item.ar || item.en) : (item.en || item.ar);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="font-weight:600; text-align:${currentLang === 'ar' ? 'right' : 'left'};">${escapeHtml(displayName)}</td>
+        <td>${escapeHtml(item.unit)}</td>
+        <td><input class="table-num" type="number" min="0" step="any" value="${item.qty}" onchange="updateItem(${index}, 'qty', this.value)" /></td>
+        <td><input class="table-num" type="number" min="0" step="any" value="${item.price}" onchange="updateItem(${index}, 'price', this.value)" /></td>
+        <td id="shock-price-${index}">$0.00</td>
+        <td id="row-total-${index}" style="font-weight:bold;">$0.00</td>
+        <td><input class="table-note" type="text" value="${escapeHtml(item.notes || '')}" onchange="updateItem(${index}, 'notes', this.value)" /></td>
+        <td><button type="button" class="del-btn" onclick="deleteBOQItem(${index})">${currentLang === 'ar' ? 'حذف' : 'Delete'}</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function updateItem(index, field, value) {
+    if (!materialsData[index]) return;
+    if (field === 'qty' || field === 'price') {
+      materialsData[index][field] = Math.max(0, parseFloat(value) || 0);
+    } else {
+      materialsData[index][field] = value;
+    }
+    calculateBOQ();
+    saveState();
+  }
+
+  function calculateBOQ() {
+    let baseTotal = 0;
+    let shockTotal = 0;
+    let topMatName = '-';
+    let maxRowTotal = 0;
+
+    materialsData.forEach((item, idx) => {
+      const shockedPrice = item.price * getActiveShockMultiplier(Boolean(item.imported));
+      const rowBase = item.qty * item.price;
+      const rowShock = item.qty * shockedPrice;
+
+      baseTotal += rowBase;
+      shockTotal += rowShock;
+
+      if (rowShock > maxRowTotal) {
+        maxRowTotal = rowShock;
+        topMatName = currentLang === 'ar' ? (item.ar || item.en) : (item.en || item.ar);
+      }
+
+      const spEl = document.getElementById(`shock-price-${idx}`);
+      const rtEl = document.getElementById(`row-total-${idx}`);
+      if (spEl) spEl.textContent = `$${shockedPrice.toFixed(2)}`;
+      if (rtEl) rtEl.textContent = `$${rowShock.toFixed(2)}`;
+    });
+
+    const diff = shockTotal - baseTotal;
+    document.getElementById('val-base-total').textContent = `$${baseTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    document.getElementById('val-shock-total').textContent = `$${shockTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    document.getElementById('val-diff-total').textContent = `${diff >= 0 ? '+' : ''}$${diff.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    document.getElementById('val-top-mat').textContent = topMatName;
+    previewNewItemTotal();
+    saveState();
+  }
+
+  function onMixTypeChange() {
+    const type = document.getElementById('mix-type').value;
+    document.getElementById('custom-ratio-row').style.display = type === 'custom_mix' ? 'grid' : 'none';
+    if (type === 'gypsum') {
+      document.getElementById('mix-weight').value = 400;
+      document.getElementById('mix-unit').value = 'g';
+    } else if (type === 'cement') {
+      document.getElementById('mix-weight').value = 50;
+      document.getElementById('mix-unit').value = 'kg';
+    } else if (type === 'mortar') {
+      document.getElementById('mix-weight').value = 25;
+      document.getElementById('mix-unit').value = 'kg';
+    }
+    calculateMix();
+  }
+
+  function clearActualWater() {
+    document.getElementById('actual-water').value = '';
+    calculateMix();
+  }
+
+  function getSiteWeatherAdvice(temp, weather) {
+    const isAr = currentLang === 'ar';
+    if (weather === 'hot_windy' || temp >= 35) {
+      return isAr
+        ? `تنبيه حرارة/تبخر (${temp}°C): سرعة تبخر ماء الخلط مرتفعة جداً؛ يُنصح باستخدام ماء بارد نسبياً، تغطية السطح ومنع جفافه السطحي، والمعالجة بالماء (Curing) مبكراً لتفادي تشققات الانكماش.`
+        : `High Temp / Evaporation (${temp}°C): Rapid water evaporation risk; use chilled/cool water, shield surfaces from wind/sun, and start early curing to prevent shrinkage cracks.`;
+    }
+    if (weather === 'hot_sunny' || temp > 30) {
+      return isAr
+        ? `حرارة موقع ${temp}°C وأشعة شمس: راقب زمن الشك وقم بالمعالجة الرطبة المنتظمة وتقليل زمن النقل بين الخلاطة والصب.`
+        : `Site temp ${temp}°C with sun exposure: Monitor setting time, maintain consistent wet curing, and minimize transport-to-pour delay.`;
+    }
+    if (weather === 'humid_rain') {
+      return isAr
+        ? `رطوبة عالية أو أمطار (${temp}°C): احذر من دخول ماء إضافي غير محسوب إلى الخلطة أو الركام المبلل، وغطِّ الصبة الطازجة فوراً أثناء الهطول.`
+        : `High Humidity / Rain (${temp}°C): Prevent unintended water entry from rain or wet aggregates, and cover fresh pours immediately during rainfall.`;
+    }
+    if (weather === 'cold' || temp < 10) {
+      return isAr
+        ? `برودة منخفضة (${temp}°C): يتباطأ تفاعل الإماهة وتصلب الخرسانة؛ يُنصح بحماية الصبة من التجمد واستخدام إسمنت مناسب أو عزل حراري.`
+        : `Cold Exposure (${temp}°C): Hydration and strength gain slow down; protect against freezing and use suitable cement or thermal blankets.`;
+    }
+    return isAr
+      ? `ظروف موقع معتدلة (${temp}°C): مناسبة للخلط والصب مع الالتزام بالمعالجة القياسية.`
+      : `Moderate Site Conditions (${temp}°C): Favorable for mixing and placement with standard curing.`;
+  }
+
+  function calculateMix() {
+    const type = document.getElementById('mix-type').value;
+    const weight = parseFloat(document.getElementById('mix-weight').value) || 0;
+    const unit = document.getElementById('mix-unit').value;
+    const actualWaterInput = document.getElementById('actual-water').value;
+    const siteTemp = parseFloat(document.getElementById('site-temp').value) || 25;
+    const siteWeather = document.getElementById('site-weather').value;
+    const siteNotes = document.getElementById('site-local-notes').value.trim();
+    const resBox = document.getElementById('mix-result');
+
+    if (weight <= 0) {
+      resBox.style.display = 'none';
+      return;
+    }
+
+    let minRatio = 0.55, maxRatio = 0.65, idealRatio = 0.60;
+    if (type === 'cement') {
+      minRatio = 0.42; maxRatio = 0.55; idealRatio = 0.48;
+    } else if (type === 'mortar') {
+      minRatio = 0.48; maxRatio = 0.60; idealRatio = 0.53;
+    } else if (type === 'custom_mix') {
+      minRatio = Math.max(0.05, parseFloat(document.getElementById('custom-min-ratio').value) || 0.40);
+      idealRatio = Math.max(minRatio, parseFloat(document.getElementById('custom-ideal-ratio').value) || 0.50);
+      maxRatio = Math.max(idealRatio, parseFloat(document.getElementById('custom-max-ratio').value) || 0.58);
+    }
+
+    const idealWater = weight * idealRatio;
+    const minWater = weight * minRatio;
+    const maxWater = weight * maxRatio;
+    const waterUnit = unit === 'g' ? 'mL' : 'Liter';
+    const weightLabel = unit === 'g'
+      ? (currentLang === 'ar' ? 'غرام' : 'g')
+      : (currentLang === 'ar' ? 'كغم' : 'kg');
+
+    let statusClass = 'success';
+    let html = '';
+    const weatherAdvice = getSiteWeatherAdvice(siteTemp, siteWeather);
+
+    if (currentLang === 'ar') {
+      html += `<span class="badge success">حاسبة الماء الذكية • الحدود القياسية (${minRatio.toFixed(2)} – ${maxRatio.toFixed(2)})</span>`;
+      html += `<p><strong>الكمية المدخلة:</strong> ${weight} ${weightLabel} | <strong>النسبة المثالية:</strong> ${idealRatio.toFixed(2)}</p>`;
+      html += `<p><strong>كمية الماء المثالية المطلوبة:</strong> <span style="font-size:1.2rem; font-weight:bold;">${idealWater.toFixed(2)} ${waterUnit}</span> (الحد الأدنى: ${minWater.toFixed(2)} ${waterUnit} — الحد الأقصى: ${maxWater.toFixed(2)} ${waterUnit})</p>`;
+
+      if (actualWaterInput !== '') {
+        const actual = Math.max(0, parseFloat(actualWaterInput) || 0);
+        const actualRatio = actual / weight;
+        if (actual > maxWater) {
+          statusClass = 'danger';
+          const extraBinder = Math.max(0, (actual / idealRatio) - weight);
+          const excessWater = actual - maxWater;
+          html = `<span class="badge danger">تحذير فوري: ماء زائد فوق الحد الأقصى (${maxRatio.toFixed(2)})!</span>`;
+          html += `<p>الماء المضاف: <strong>${actual.toFixed(2)} ${waterUnit}</strong> (نسبة فعلية = <strong>${actualRatio.toFixed(2)}</strong>، بزيادة <strong>+${excessWater.toFixed(2)} ${waterUnit}</strong> عن الحد الأقصى).</p>`;
+          html += `<div class="stress-tags"><span class="stress-tag">هبوط مقاومة الانضغاط (Compression)</span><span class="stress-tag">تشققات الانكماش (Cracks)</span><span class="stress-tag">انفصال حبيبي / مسامية</span></div>`;
+          html += `<p><strong>مقترح المعالجة الدقيقة:</strong> أضف مادة رابطة إضافية بمقدار <strong>+${extraBinder.toFixed(2)} ${weightLabel}</strong> لإعادة ضبط النسبة إلى ${idealRatio.toFixed(2)}، أو استخدم ملدنات لتقليل الماء وتجنب الصب السائل الضعيف.</p>`;
+        } else if (actual < minWater) {
+          statusClass = 'warning';
+          const deficitToIdeal = Math.max(0, idealWater - actual);
+          const deficitToMin = Math.max(0, minWater - actual);
+          html = `<span class="badge warning">تنبيه فوري: نقص ماء تحت الحد الأدنى (${minRatio.toFixed(2)})!</span>`;
+          html += `<p>الماء المضاف: <strong>${actual.toFixed(2)} ${waterUnit}</strong> فقط (نسبة فعلية = <strong>${actualRatio.toFixed(2)}</strong>، ينقصك <strong>${deficitToMin.toFixed(2)} ${waterUnit}</strong> للوصول للحد الأدنى).</p>`;
+          html += `<div class="stress-tags"><span class="stress-tag">صعوبة الدمك والخلط</span><span class="stress-tag">تشكّل فراغات وتعشيش</span><span class="stress-tag">نقص الإماهة الكاملة</span></div>`;
+          html += `<p><strong>مقترح المعالجة الدقيقة:</strong> أضف <strong>+${deficitToIdeal.toFixed(2)} ${waterUnit}</strong> من الماء تدريجياً أثناء الخلط للوصول إلى النسبة المثالية (${idealWater.toFixed(2)} ${waterUnit}).</p>`;
+        } else {
+          html += `<p><strong>فحص الماء الفعلي (${actual.toFixed(2)} ${waterUnit} — نسبة ${actualRatio.toFixed(2)}):</strong> ضمن النطاق القياسي الآمن تماماً.</p>`;
+        }
+      }
+
+      html += `<p style="margin-top:10px;"><strong>أثر ظروف الموقع (${siteTemp}°C):</strong> ${weatherAdvice}</p>`;
+      if (siteNotes) {
+        html += `<p style="margin-bottom:0;"><strong>ملاحظات الموقع المحلية:</strong> ${escapeHtml(siteNotes)}</p>`;
+      }
+    } else {
+      html += `<span class="badge success">Smart Water Calculator • Standard Range (${minRatio.toFixed(2)} – ${maxRatio.toFixed(2)})</span>`;
+      html += `<p><strong>Input Weight:</strong> ${weight} ${weightLabel} | <strong>Ideal Ratio:</strong> ${idealRatio.toFixed(2)}</p>`;
+      html += `<p><strong>Required Ideal Water:</strong> <span style="font-size:1.2rem; font-weight:bold;">${idealWater.toFixed(2)} ${waterUnit}</span> (Min: ${minWater.toFixed(2)} ${waterUnit} — Max: ${maxWater.toFixed(2)} ${waterUnit})</p>`;
+
+      if (actualWaterInput !== '') {
+        const actual = Math.max(0, parseFloat(actualWaterInput) || 0);
+        const actualRatio = actual / weight;
+        if (actual > maxWater) {
+          statusClass = 'danger';
+          const extraBinder = Math.max(0, (actual / idealRatio) - weight);
+          const excessWater = actual - maxWater;
+          html = `<span class="badge danger">IMMEDIATE WARNING: Excess Water Above Max (${maxRatio.toFixed(2)})!</span>`;
+          html += `<p>Actual Water: <strong>${actual.toFixed(2)} ${waterUnit}</strong> (Actual ratio = <strong>${actualRatio.toFixed(2)}</strong>, <strong>+${excessWater.toFixed(2)} ${waterUnit}</strong> above max limit).</p>`;
+          html += `<div class="stress-tags"><span class="stress-tag">Compression Loss</span><span class="stress-tag">Shrinkage Cracks</span><span class="stress-tag">Segregation & Voids</span></div>`;
+          html += `<p><strong>Exact Remedy:</strong> Add <strong>+${extraBinder.toFixed(2)} ${weightLabel}</strong> of binder to restore the ${idealRatio.toFixed(2)} ratio, or use a water-reducing superplasticizer rather than placing weak, watery mix.</p>`;
+        } else if (actual < minWater) {
+          statusClass = 'warning';
+          const deficitToIdeal = Math.max(0, idealWater - actual);
+          const deficitToMin = Math.max(0, minWater - actual);
+          html = `<span class="badge warning">IMMEDIATE WARNING: Water Shortage Below Min (${minRatio.toFixed(2)})!</span>`;
+          html += `<p>Actual Water: <strong>${actual.toFixed(2)} ${waterUnit}</strong> (Actual ratio = <strong>${actualRatio.toFixed(2)}</strong>, <strong>${deficitToMin.toFixed(2)} ${waterUnit}</strong> below minimum).</p>`;
+          html += `<div class="stress-tags"><span class="stress-tag">Poor Workability</span><span class="stress-tag">Honeycombing / Voids</span><span class="stress-tag">Incomplete Hydration</span></div>`;
+          html += `<p><strong>Exact Remedy:</strong> Add <strong>+${deficitToIdeal.toFixed(2)} ${waterUnit}</strong> of water incrementally while mixing to reach the ideal target (${idealWater.toFixed(2)} ${waterUnit}).</p>`;
+        } else {
+          html += `<p><strong>Actual Water Check (${actual.toFixed(2)} ${waterUnit} — ratio ${actualRatio.toFixed(2)}):</strong> Within safe engineering limits.</p>`;
+        }
+      }
+
+      html += `<p style="margin-top:10px;"><strong>Site & Temperature Impact (${siteTemp}°C):</strong> ${weatherAdvice}</p>`;
+      if (siteNotes) {
+        html += `<p style="margin-bottom:0;"><strong>Local Site Notes:</strong> ${escapeHtml(siteNotes)}</p>`;
+      }
+    }
+
+    resBox.className = `result-box ${statusClass}`;
+    resBox.innerHTML = html;
+    resBox.style.display = 'block';
+    saveState();
+  }
+
+  const checkConfigs = {
+    cement: {
+      c1: [
+        { val: 'fresh', ar: 'جديد وناعم (غير متكتل)', en: 'Fresh & powdery (no lumping)' },
+        { val: 'old', ar: 'مخزون لفترة طويلة / قارب على الصلاحية', en: 'Extended storage / nearing shelf-life' },
+        { val: 'lumped', ar: 'متكتل / متحجر من الرطوبة', en: 'Lumped / hardened by moisture' }
+      ],
+      c2: [
+        { val: 'dry', ar: 'مخزن جاف ومرفوع على طبليات خشب', en: 'Dry store on wooden pallets' },
+        { val: 'damp', ar: 'ملامس للأرض أو معرض لرطوبة/مطر', en: 'Ground contact / damp or rain exposure' }
+      ]
+    },
+    steel: {
+      c1: [
+        { val: 'clean', ar: 'سليم أو صدأ سطحي خفيف جداً', en: 'Clean or light surface tint' },
+        { val: 'flaky', ar: 'صدأ قشري عميق / تنقّر ونقص قطر', en: 'Flaky deep rust / pitting & loss' }
+      ],
+      c2: [
+        { val: 'covered', ar: 'مغطى ومرفوع عن التربة', en: 'Covered & elevated off soil' },
+        { val: 'exposed', ar: 'مكشوف للمطر والرطوبة / غطاء قليل', en: 'Exposed to rain / thin cover' }
+      ]
+    },
+    gypsum: {
+      c1: [
+        { val: 'fresh', ar: 'جاف وناعم وصالح للاستخدام', en: 'Dry, fine & sound' },
+        { val: 'damp', ar: 'متكتل أو متشرب رطوبة', en: 'Lumped or moisture-affected' }
+      ],
+      c2: [
+        { val: 'dry', ar: 'مكان مغلق وجاف تماماً', en: 'Enclosed & dry storage' },
+        { val: 'wet', ar: 'قريب من مصدر رطوبة أو أرضية رطبة', en: 'Near moisture or damp floor' }
+      ]
+    },
+    concrete_wc: {
+      c1: [
+        { val: 'normal', ar: 'نسبة الماء ضمن التصميم (W/C ≤ 0.50)', en: 'Design W/C ratio (W/C ≤ 0.50)' },
+        { val: 'high', ar: 'زيادة ماء بالموقع (W/C > 0.55)', en: 'Excess water on-site (W/C > 0.55)' }
+      ],
+      c2: [
+        { val: 'cured', ar: 'معالجة بالماء (Curing) منتظمة', en: 'Consistent water curing' },
+        { val: 'nocure', ar: 'جو حار / جاف بدون معالجة كافية', en: 'Hot/dry weather with poor curing' }
+      ]
+    },
+    shear_beam: {
+      c1: [
+        { val: 'ok', ar: 'توزيع الكانات والحديد مطابق للمخطط', en: 'Stirrups & rebar match design' },
+        { val: 'wide', ar: 'تباعد كبير بالكانات أو نقص تسليح شد/قص', en: 'Wide stirrups / shear & tension concern' }
+      ],
+      c2: [
+        { val: 'normal_load', ar: 'أحمال تصميمية اعتيادية', en: 'Standard design loads' },
+        { val: 'heavy_load', ar: 'أحمال مركزة عالية قرب المساند', en: 'High concentrated loads near supports' }
+      ]
+    },
+    admixture: {
+      c1: [
+        { val: 'valid', ar: 'ضمن الصلاحية ومتجانس', en: 'Within shelf-life & homogeneous' },
+        { val: 'expired', ar: 'منتهي الصلاحية أو مترسب/متغير', en: 'Expired or settled/altered' }
+      ],
+      c2: [
+        { val: 'shaded', ar: 'مخزن بالظل بدرجة حرارة معتدلة', en: 'Stored in shade at moderate temp' },
+        { val: 'sun', ar: 'معرض للشمس المباشرة والحرارة العالية', en: 'Exposed to direct sunlight & heat' }
+      ]
+    }
+  };
+
+  function updateCheckOptions() {
+    const mat = document.getElementById('check-mat').value;
+    const c1 = document.getElementById('check-cond-1');
+    const c2 = document.getElementById('check-cond-2');
+    const prev1 = c1.value;
+    const prev2 = c2.value;
+
+    c1.innerHTML = '';
+    c2.innerHTML = '';
+
+    checkConfigs[mat].c1.forEach(o => {
+      const opt = document.createElement('option');
+      opt.value = o.val;
+      opt.textContent = currentLang === 'ar' ? o.ar : o.en;
+      c1.appendChild(opt);
+    });
+
+    checkConfigs[mat].c2.forEach(o => {
+      const opt = document.createElement('option');
+      opt.value = o.val;
+      opt.textContent = currentLang === 'ar' ? o.ar : o.en;
+      c2.appendChild(opt);
+    });
+
+    if (checkConfigs[mat].c1.some(x => x.val === prev1)) c1.value = prev1;
+    if (checkConfigs[mat].c2.some(x => x.val === prev2)) c2.value = prev2;
+  }
+
+  function computeTemporalInfo(purchaseDateStr, shelfLifeDays) {
+    const life = Math.max(1, parseInt(shelfLifeDays, 10) || 90);
+    if (!purchaseDateStr) {
+      return { elapsed: 0, remaining: life, pctUsed: 0, state: 'ok', life };
+    }
+    const pDate = new Date(purchaseDateStr + 'T00:00:00');
+    if (isNaN(pDate.getTime())) {
+      return { elapsed: 0, remaining: life, pctUsed: 0, state: 'ok', life };
+    }
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diffMs = today.getTime() - pDate.getTime();
+    const elapsed = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
+    const remaining = life - elapsed;
+    const pctUsed = (elapsed / life) * 100;
+
+    let state = 'ok';
+    if (remaining <= 0) state = 'expired';
+    else if (remaining <= 14 || pctUsed >= 80) state = 'expiring_soon';
+
+    return { elapsed, remaining, pctUsed, state, life };
+  }
+
+  function runEngineeringCheck() {
+    const mat = document.getElementById('check-mat').value;
+    const c1 = document.getElementById('check-cond-1').value;
+    const c2 = document.getElementById('check-cond-2').value;
+    const pDate = document.getElementById('purchase-date').value;
+    const shelfDays = document.getElementById('shelf-life-days').value;
+    const note = document.getElementById('diag-local-note').value.trim();
+    const resBox = document.getElementById('check-result');
+
+    const tInfo = computeTemporalInfo(pDate, shelfDays);
+    let statusClass = 'success';
+    let badgeText = currentLang === 'ar' ? 'مقبول إنشائياً وضمن الصلاحية' : 'Structurally Acceptable & Within Shelf-Life';
+    let stresses = [];
+    let decision = '';
+
+    if (mat === 'cement') {
+      if (c1 === 'lumped' || tInfo.state === 'expired') {
+        statusClass = 'danger';
+        badgeText = currentLang === 'ar' ? 'مرفوض للخرسانة الإنشائية (خطر انضغاط وتشقق)' : 'REJECTED FOR STRUCTURAL CONCRETE';
+        stresses = currentLang === 'ar' ? ['هبوط مقاومة الانضغاط (Compression)', 'تشققات (Cracks)', 'ضعف التماسك'] : ['Compression Loss', 'Cracks', 'Weak Bond'];
+        decision = currentLang === 'ar'
+          ? 'يُمنع استخدام الإسمنت المتحجر أو منتهي الصلاحية في العناصر الإنشائية؛ يمكن فحصه مخبرياً أو استخدامه في أعمال تسوية غير إنشائية فقط بعد موافقة المهندس المشرف.'
+          : 'Do not use hardened or expired cement in structural members; lab-test or restrict to non-structural leveling only upon engineer approval.';
+      } else if (c1 === 'old' || c2 === 'damp' || tInfo.state === 'expiring_soon') {
+        statusClass = 'warning';
+        badgeText = currentLang === 'ar' ? 'مشروط — فحص وتنبيه صلاحية/خزن' : 'CONDITIONAL — SHELF-LIFE / STORAGE ALERT';
+        stresses = currentLang === 'ar' ? ['تأخر الإماهة', 'انكماش مبكر (Cracks)'] : ['Delayed Hydration', 'Early Shrinkage Cracks'];
+        decision = currentLang === 'ar'
+          ? 'انقل الأكياس فوراً إلى مخزن جاف ومرفوع، وامنح الأولوية للأقدم تاريخاً قبل انتهاء الصلاحية، مع إجراء فحص شك وتماسك قبل الصب.'
+          : 'Move bags to a dry elevated store immediately, apply FIFO before expiration, and verify setting time prior to pouring.';
+      } else {
+        decision = currentLang === 'ar' ? 'الإسمنت بحالة جيدة وخزن سليم ضمن العمر الافتراضي.' : 'Cement is in sound condition and stored properly within shelf-life.';
+      }
+    } else if (mat === 'steel') {
+      if (c1 === 'flaky' || c2 === 'exposed') {
+        statusClass = 'danger';
+        badgeText = currentLang === 'ar' ? 'تنبيه شد وقص — فحص مقطع الحديد' : 'TENSION & SHEAR ALERT — SECTION CHECK REQUIRED';
+        stresses = currentLang === 'ar' ? ['نقص مساحة الشد (Tension)', 'إجهادات القص (Shear)', 'تآكل المقطع'] : ['Tension Loss', 'Shear Stress', 'Section Corrosion'];
+        decision = currentLang === 'ar'
+          ? 'قِس القطر الفعلي ونظّف الصدأ السطحي بفرشاة سلكية؛ يُستبعد أي سيخ به صدأ قشري عميق أو نقص واضح في الوزن/القطر.'
+          : 'Measure actual bar diameter and wire-brush light rust; reject bars with deep flaky corrosion or measurable section loss.';
+      } else {
+        decision = currentLang === 'ar' ? 'حديد التسليح سليم ومحمي من عوامل التآكل.' : 'Reinforcing steel is sound and protected from corrosion.';
+      }
+    } else if (mat === 'gypsum') {
+      if (c1 === 'damp' || c2 === 'wet' || tInfo.state === 'expired') {
+        statusClass = 'danger';
+        badgeText = currentLang === 'ar' ? 'غير صالح للإنهاء — رطوبة أو انتهاء صلاحية' : 'UNSUITABLE FOR FINISHING — MOISTURE / EXPIRY';
+        stresses = currentLang === 'ar' ? ['تشققات وسقوط طبقة الإنهاء (Cracks)', 'فقدان الالتصاق'] : ['Finishing Cracks / Delamination', 'Bond Loss'];
+        decision = currentLang === 'ar'
+          ? 'استبعد الجص المتكتل أو المتشرب للرطوبة لأنه يسبب تطبّل وتشقق طبقات الإنهاء، واحفظ الكميات الجديدة في مكان جاف ومغلق.'
+          : 'Discard lumped or moisture-affected gypsum as it causes blistering and cracks; keep new stock dry and enclosed.';
+      } else {
+        decision = currentLang === 'ar' ? 'الجص/البورك جاف وصالح للتنفيذ ضمن الصلاحية.' : 'Gypsum/plaster is dry and fit for application within shelf-life.';
+      }
+    } else if (mat === 'concrete_wc') {
+      if (c1 === 'high' && c2 === 'nocure') {
+        statusClass = 'danger';
+        badgeText = currentLang === 'ar' ? 'خطر مرتفع: زيادة ماء + ضعف معالجة' : 'HIGH RISK: HIGH W/C + POOR CURING';
+        stresses = currentLang === 'ar' ? ['هبوط الانضغاط (Compression)', 'تشققات انكماش لدن وجفاف (Cracks)', 'مسامية عالية'] : ['Compression Loss', 'Plastic & Drying Cracks', 'High Porosity'];
+        decision = currentLang === 'ar'
+          ? 'أوقف إضافة الماء الزائد فوراً، وابدأ المعالجة الرطبة المنتظمة فوراً، وخذ عينات أسطوانية/مكعبة لفحص المقاومة عند 7 و28 يوماً.'
+          : 'Stop excess water immediately, start continuous wet curing right away, and cast test cylinders/cubes for 7- and 28-day strength checks.';
+      } else if (c1 === 'high' || c2 === 'nocure') {
+        statusClass = 'warning';
+        badgeText = currentLang === 'ar' ? 'تنبيه جودة الخرسانة والمعالجة' : 'CONCRETE MIX & CURING WARNING';
+        stresses = currentLang === 'ar' ? ['إجهادات انكماش (Cracks)', 'تباين مقاومة الانضغاط'] : ['Shrinkage Cracks', 'Compression Variability'];
+        decision = currentLang === 'ar'
+          ? 'التزم بنسب الماء/الإسمنت التصميمية وحافظ على استمرارية المعالجة الرطبة لتقليل التشققات.'
+          : 'Maintain design water-to-cement ratio and sustain wet curing to minimize cracking.';
+      } else {
+        decision = currentLang === 'ar' ? 'نسبة الماء والمعالجة ضمن الحدود الهندسية المطلوبة.' : 'Water-to-cement ratio and curing meet engineering expectations.';
+      }
+    } else if (mat === 'shear_beam') {
+      if (c1 === 'wide' || c2 === 'heavy_load') {
+        statusClass = 'danger';
+        badgeText = currentLang === 'ar' ? 'تحذير إنشائي: إجهادات القص والشد' : 'STRUCTURAL ALERT: SHEAR & TENSION STRESSES';
+        stresses = currentLang === 'ar' ? ['إجهادات القص (Shear)', 'إجهادات الشد والانحناء (Tension)', 'تشققات مائلة (Diagonal Cracks)'] : ['Shear Stress', 'Tension & Flexure', 'Diagonal Cracks'];
+        decision = currentLang === 'ar'
+          ? 'راجع المخطط الإنشائي وتباعد الكانات قرب المساند وأطوال التماسك (Development Length) قبل الصب لتفادي شروخ القص المائلة.'
+          : 'Verify structural drawings, stirrup spacing near supports, and development lengths before pouring to prevent diagonal shear cracks.';
+      } else {
+        decision = currentLang === 'ar' ? 'تسليح القص والشد والأحمال متوافق مع المتطلبات التصميمية.' : 'Shear/tension reinforcement and loads align with design requirements.';
+      }
+    } else {
+      if (c1 === 'expired' || c2 === 'sun' || tInfo.state === 'expired') {
+        statusClass = 'danger';
+        badgeText = currentLang === 'ar' ? 'تنبيه صلاحية وتخزين للمضافات/العوازل' : 'SHELF-LIFE & STORAGE ALERT FOR ADMIXTURES/MEMBRANES';
+        stresses = currentLang === 'ar' ? ['تغير الأداء الكيميائي', 'تسرب رطوبة / ضعف عزل'] : ['Altered Chemical Performance', 'Moisture Seepage / Weak Seal'];
+        decision = currentLang === 'ar'
+          ? 'انقل المواد بعيداً عن الشمس المباشرة ولا تستخدم أي مضاف أو عازل منتهي الصلاحية أو متغير القوام دون اختبار تجريبي.'
+          : 'Move away from direct sun and do not use expired or separated admixtures/membranes without a trial check.';
+      } else {
+        decision = currentLang === 'ar' ? 'المضافات/العوازل مخزنة بشكل سليم وضمن الصلاحية.' : 'Admixtures/membranes are properly stored within shelf-life.';
+      }
+    }
+
+    const temporalLine = currentLang === 'ar'
+      ? `<p><strong>التنبؤ الزمني (منذ تاريخ الشراء ${pDate || '—'}):</strong> مضى <strong>${tInfo.elapsed}</strong> يوم من أصل <strong>${tInfo.life}</strong> يوم (<strong>${tInfo.pctUsed.toFixed(0)}%</strong> مستهلك — المتبقي: <strong>${tInfo.remaining}</strong> يوم).</p>`
+      : `<p><strong>Temporal Shelf-Life (Since ${pDate || '—'}):</strong> <strong>${tInfo.elapsed}</strong> of <strong>${tInfo.life}</strong> days elapsed (<strong>${tInfo.pctUsed.toFixed(0)}%</strong> used — <strong>${tInfo.remaining}</strong> days remaining).</p>`;
+
+    const stressHtml = stresses.length
+      ? `<div class="stress-tags">${stresses.map(s => `<span class="stress-tag">${escapeHtml(s)}</span>`).join('')}</div>`
+      : '';
+
+    const noteHtml = note
+      ? `<p style="margin-bottom:0;"><strong>${currentLang === 'ar' ? 'ملاحظات الفحص:' : 'Inspection Notes:'}</strong> ${escapeHtml(note)}</p>`
+      : '';
+
+    resBox.className = `result-box ${statusClass}`;
+    resBox.innerHTML = `
+      <span class="badge ${statusClass}">${escapeHtml(badgeText)}</span>
+      ${temporalLine}
+      ${stressHtml}
+      <p><strong>${currentLang === 'ar' ? 'التوصية الهندسية:' : 'Engineering Recommendation:'}</strong> ${decision}</p>
+      ${noteHtml}
+    `;
+    resBox.style.display = 'block';
+    saveState();
+  }
+
+  (function initApp() {
+    const saved = loadState();
+    setDefaultPurchaseDateIfEmpty();
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    applyTranslations();
+    onPresetMaterialChange();
+    updateCheckOptions();
+    if (saved && saved.cond1 && Array.from(document.getElementById('check-cond-1').options).some(o => o.value === saved.cond1)) {
+      document.getElementById('check-cond-1').value = saved.cond1;
+    }
+    if (saved && saved.cond2 && Array.from(document.getElementById('check-cond-2').options).some(o => o.value === saved.cond2)) {
+      document.getElementById('check-cond-2').value = saved.cond2;
+    }
+    renderBOQTable();
+    calculateBOQ();
+    calculateMix();
+    runEngineeringCheck();
+  })();
+</script>
+</body>
+</html>
